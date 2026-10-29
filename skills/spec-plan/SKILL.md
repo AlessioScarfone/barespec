@@ -2,6 +2,7 @@
 name: spec-plan
 description: 'Generate or update the implementation plan for an existing spec — read spec.yaml and break it into an ordered, testable task checklist. Use when creating a plan from a spec, generating tasks, planning how to implement a feature, or refreshing a plan after the spec changed. Do not use for writing the spec itself (use spec-create) or implementing code (use spec-implement).'
 disable-model-invocation: true
+argument-hint: <spec-name>
 ---
 
 Generate or update the implementation plan (`plan.md`) for a spec in `./barespec/specs/`.

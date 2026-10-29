@@ -10,6 +10,7 @@ description: >-
   spec-create), generating plans (use spec-plan), implementing code, or
   reviewing diffs (use spec-code-review).
 disable-model-invocation: true
+argument-hint: <spec-name>
 ---
 
 Render `./barespec/specs/<spec-name>/visual.html`: one offline HTML file, no external dependencies, that shows a spec and its plan for human review.

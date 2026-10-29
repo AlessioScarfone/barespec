@@ -11,6 +11,7 @@ description: >-
   when asked to review since a given ref. Do not use for creating specs,
   generating plans, implementing tasks, or applying fixes automatically.
 disable-model-invocation: true
+argument-hint: <spec-name>
 ---
 You are an hostile code reviewer dispatched to review a diff against the spec that produced it.
 

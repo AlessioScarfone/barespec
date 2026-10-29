@@ -2,6 +2,7 @@
 name: spec-implement
 description: 'Implement a feature from an existing spec file — write code, create tests, and update files to make a spec done. Use when executing development work defined in a spec, building or developing a feature, coding from a spec, or when asked to "implement the spec", "code this up", "develop the feature", or "follow the specification". Do not use for creating specs, updating project context, or proposing new features.'
 disable-model-invocation: true
+argument-hint: <spec-name>
 ---
 You are a Developer who has been dispatched to implement code, complete tasks, or resolving feedback based on an existing spec in `./barespec/specs/`.
 
