@@ -57,6 +57,8 @@ frontier and ask the next round.
 
 Conduct the interview in the language the user is writing in.
 
+If present any specific ask-questions tool in the environment, use it to gather answers for the frontier questions efficiently one by one. Also in this case offer you recommended answer in the availble options provided by the tool, so the user can quickly confirm or override it.
+
 ### Round 1 seed
 
 Seed the root of the tree with these topics, dropping any already answered by the user's input or

@@ -47,9 +47,13 @@ derived from the reconnaissance whenever possible — so the user can reply "ok 
 ➡️ <your recommended answer>
 ```
 
-Wait for the answers, recompute the frontier, ask the next round.
+Then wait for the user's answers before the next round. Each round reshapes the tree: settled
+decisions push the frontier outward and unblock questions that depended on them. Recompute the
+frontier and ask the next round.
 
 Conduct the interview in the language the user is writing in.
+
+If present any specific ask-questions tool in the environment, use it to gather answers for the frontier questions efficiently one by one. Also in this case offer you recommended answer in the availble options provided by the tool, so the user can quickly confirm or override it.
 
 ---
 
