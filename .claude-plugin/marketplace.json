@@ -1,5 +1,5 @@
 {
-  "name": "alessioscarfone",
+  "name": "barespec",
   "owner": {
     "name": "Alessio Scarfone",
     "url": "https://github.com/AlessioScarfone"
@@ -11,7 +11,7 @@
     {
       "name": "barespec",
       "source": "./",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Minimal Spec-Driven Development for AI coding agents.",
       "author": {
         "name": "Alessio Scarfone",

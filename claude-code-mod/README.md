@@ -16,8 +16,8 @@ The band runs BareSpec's skills, so install both:
 
 ```
 /plugin marketplace add AlessioScarfone/barespec
-/plugin install barespec@alessioscarfone
-/plugin install barespec-band@alessioscarfone
+/plugin install barespec@barespec
+/plugin install barespec-band@barespec
 ```
 
 ## What it shows

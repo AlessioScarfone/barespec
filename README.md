@@ -68,14 +68,14 @@ Alternatively, run `Chat: Install Plugin From Source` from the Command Palette a
 
 ```bash
 copilot plugin marketplace add AlessioScarfone/barespec
-copilot plugin install barespec@alessioscarfone
+copilot plugin install barespec@barespec
 ```
 
 **Claude Code**
 
 ```
 /plugin marketplace add AlessioScarfone/barespec
-/plugin install barespec@alessioscarfone
+/plugin install barespec@barespec
 ```
 
 > [!NOTE]
@@ -92,7 +92,7 @@ npx skills add AlessioScarfone/barespec
 `barespec-band` is a Claude Code mod that adds a row above the prompt: the active spec, its status, plan progress and the next task, with buttons that run the skills for that spec.
 
 ```
-/plugin install barespec-band@alessioscarfone
+/plugin install barespec-band@barespec
 ```
 
 It is Claude Code only and lives in [`claude-code-mod/`](claude-code-mod/), separate from the Agent Plugins plugin at the repository root. See the [barespec-band README](claude-code-mod/README.md) for what it shows, its buttons, `/barespec-band` and development.
