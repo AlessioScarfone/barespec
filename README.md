@@ -11,7 +11,7 @@
 
 <p align="center">A minimal spec-driven development framework for AI coding agents.</p>
 
-> Compliant with the [Agent Plugins 1.0.0](https://agent-plugins.org/) specification.
+> Compliant with the [Agent Plugins 1.1.0](https://agent-plugins.org/) specification.
 
 
 
