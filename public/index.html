@@ -63,6 +63,7 @@
           <li><a class="rail__link" href="#usage">Usage</a></li>
           <li><a class="rail__link" href="#lifecycle">Status lifecycle</a></li>
           <li><a class="rail__link" href="#hooks">Hooks</a></li>
+          <li><a class="rail__link" href="#band">Claude Code band</a></li>
           <li><a class="rail__link" href="#files">Files in your repo</a></li>
           <li><a class="rail__link" href="#commands">Command reference</a></li>
         </ul>
@@ -291,6 +292,35 @@ copilot plugin install barespec@alessioscarfone</code></pre>
     <span class="k">post:</span>
       - "Run 'npm run lint &amp;&amp; npm test' and fix
          any failures before closing the spec."</code></pre>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Claude Code band -->
+      <section class="section wrap" id="band" aria-labelledby="band-title">
+        <h2 class="sticky-head" id="band-title">Claude Code band (optional).</h2>
+        <p class="lede">A row above the Claude Code prompt that shows where a spec stands and runs the next step in one click.</p>
+        <div class="hooks">
+          <div class="hooks__text">
+            <p><code>barespec-band</code> is a Claude Code mod. It reads <code>barespec/specs/</code> and shows the active spec, its status, plan progress and the next open task. Pick another spec from its selector; its buttons run the BareSpec skills for that spec, and the next step of the workflow is highlighted.</p>
+            <ol class="hookflow" aria-label="What the band does">
+              <li><span class="hookflow__t">active spec</span><span class="hookflow__d">in-progress first, or pick one</span></li>
+              <li><span class="hookflow__t">next step</span><span class="hookflow__d">highlighted, one click to run</span></li>
+              <li><span class="hookflow__t">/barespec-band</span><span class="hookflow__d">show or hide it, kept across sessions</span></li>
+            </ol>
+            <figure class="code">
+              <figcaption class="code__bar"><span class="code__name">Claude Code</span><button class="copy" type="button" data-copy>Copy</button></figcaption>
+<pre class="code__pre"><code>/plugin marketplace add AlessioScarfone/barespec
+/plugin install barespec-band@alessioscarfone</code></pre>
+            </figure>
+            <p class="muted">Claude Code only. It appears in projects that have a <code>barespec/</code> folder, and lives in <code>claude-code-mod/</code>, apart from the Agent Plugins plugin.</p>
+          </div>
+          <figure class="code">
+            <figcaption class="code__bar"><span class="code__name">The band, simplified</span></figcaption>
+<pre class="code__pre" aria-label="Example band: spec user-auth, in-progress, 4 of 13 tasks done, next task 1.3, with buttons New spec, Plan, Implement, Review and Visualize"><code><span class="k">user-auth ▾</span>  in-progress  ████░░░░░░ 4/13
+next: 1.3 Checkpoint: run unit tests
+
+New spec  Plan  <span class="k">[ Implement ]</span>  Review  Visualize</code></pre>
           </figure>
         </div>
       </section>

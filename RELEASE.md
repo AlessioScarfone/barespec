@@ -8,6 +8,7 @@ How the manifest files let users install BareSpec in **Claude Code** and **GitHu
 |---|---|---|
 | `plugin.json` | [Agent Plugins 1.1.0](https://agent-plugins.org/) plugin manifest | Copilot (VS Code, CLI), other Agent Plugins clients |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog | Claude Code, Copilot (VS Code, CLI) |
+| `claude-code-mod/.claude-plugin/plugin.json` | Claude Code plugin manifest of the optional `barespec-band` mod | Claude Code |
 | `skills/<name>/SKILL.md` | [Agent Skills](https://agentskills.io/) | every client |
 
 There is no `.claude-plugin/plugin.json` and no `.github/plugin/`. BareSpec ships only skills from the standard `skills/` folder, so it needs no client-specific manifest.
@@ -61,7 +62,7 @@ It uses the same lookup as VS Code.
 
 ## Version: one number, two places
 
-The version lives in `plugin.json` (`version`) and in `.claude-plugin/marketplace.json` (`plugins[0].version`). Claude Code reads the second; Copilot and Agent Plugins clients read the first.
+The version lives in `plugin.json` (`version`) and in `.claude-plugin/marketplace.json` (the `barespec` entry's `version`). Claude Code reads the second; Copilot and Agent Plugins clients read the first.
 
 `.githooks/pre-commit` blocks a commit when the two differ. Git does not enable it on clone, so run once per clone:
 
@@ -69,9 +70,13 @@ The version lives in `plugin.json` (`version`) and in `.claude-plugin/marketplac
 git config core.hooksPath .githooks
 ```
 
+### The barespec-band mod
+
+`barespec-band` (in `claude-code-mod/`) has its own version, in `claude-code-mod/.claude-plugin/plugin.json` and in its `marketplace.json` entry. Bump it only when the mod changes; the pre-commit hook checks that those two match too. Run its checks with `claude plugin validate claude-code-mod` and `claude plugin test claude-code-mod`.
+
 ## Release checklist
 
-1. Bump `version` in `plugin.json` and `plugins[0].version` in `.claude-plugin/marketplace.json` ([SemVer](https://semver.org/)).
+1. Bump `version` in `plugin.json` and the `barespec` entry's `version` in `.claude-plugin/marketplace.json` ([SemVer](https://semver.org/)).
 2. Commit (the pre-commit hook checks that the two versions match) and push to `main`. Clients read the default branch, so the push is the release.
 3. Optional: tag the commit (`git tag v<version> && git push --tags`) to keep a history.
 

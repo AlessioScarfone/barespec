@@ -1,0 +1,13 @@
+{
+  "name": "barespec-band",
+  "version": "0.1.0",
+  "description": "Claude Code band for barespec: active spec, status, plan progress and one-click skills.",
+  "author": {
+    "name": "Alessio Scarfone",
+    "url": "https://github.com/AlessioScarfone"
+  },
+  "license": "MIT",
+  "homepage": "https://alessioscarfone.github.io/barespec/",
+  "repository": "https://github.com/AlessioScarfone/barespec",
+  "types": "./types/index.d.ts"
+}
