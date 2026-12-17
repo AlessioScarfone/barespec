@@ -13,8 +13,9 @@ const COMMAND = 'barespec-band'
 
 const STATUS_COLOR = { done: 'success', 'in-progress': 'suggestion', ready: undefined, draft: 'inactive', unknown: 'warning' } as const
 
-// Reads ./barespec/ from the project root into the band.
+// Reads ./barespec/ from the project root into the band; a hidden band reads nothing.
 async function scan($: EngineInterface) {
+  if ((await read($, band)).hidden) return
   const dir = `${await $.session.root()}/barespec`
   const text = (path: string) => $.fs.read(path).catch(() => '')
   const hasRoot = await $.fs.exists(dir).catch(() => false)
@@ -34,7 +35,13 @@ async function scan($: EngineInterface) {
 
 // Runs the skill as if typed; if the engine refuses, tell the person what to type.
 async function runSkill($: EngineInterface, skill: Skill, spec?: string) {
-  const args = spec && skill !== 'spec-create' && skill !== 'init-context' ? spec : ''
+  // spec-create needs a feature description: prefill the prompt so the person types it.
+  if (skill === 'spec-create') {
+    const { isFilled } = await $.prompt.fill({ text: `/barespec:${skill} ` })
+    if (!isFilled) await $.ui.toast(`Run /barespec:${skill} <feature description>`)
+    return
+  }
+  const args = spec && skill !== 'init-context' ? spec : ''
   await $.command.run({ command: `barespec:${skill}`, args }).catch(() => $.ui.toast(`Run /barespec:${skill} ${args}`.trim()))
 }
 
@@ -55,6 +62,7 @@ export const register: Register = on => {
     const hidden = arg === '' ? !b.hidden : arg === 'off'
     await $.store.set('hidden', hidden)
     await update($, band, x => ({ ...x, hidden }))
+    if (!hidden) await scan($).catch(() => undefined) // it skipped every refresh while hidden
     const text = `barespec band ${hidden ? 'hidden' : 'shown'}`
     $.ui.toast(text)
     return { text }
@@ -81,7 +89,7 @@ export const register: Register = on => {
 
     const spec = b.specs.find(s => s.name === b.selected) ?? pickActive(b.specs)
     const { skill: suggested, blockedBy } = suggest(b.hasContext, b.specs, spec)
-    const { Box, Text, Button, Progress, Select } = $.ui.resolve(e)
+    const { Box, Text, Button, Select } = $.ui.resolve(e)
     const width = e.surface === 'terminal' ? e.props.bodyColumns : undefined
 
     const button = (skill: Skill, label: string) => (
@@ -94,38 +102,64 @@ export const register: Register = on => {
     )
     const auto = pickActive(b.specs)
 
+    // Line 1: which spec, where it stands, what to do. Line 2: the next task, so line 1 never wraps.
     const mine = (
-      <Box flexDirection="row" alignItems="center" gap={2} width={width}>
-        {b.specs.length > 0 ? (
-          <Select
-            key="spec"
-            value={b.selected ?? AUTO}
-            options={[
-              { value: AUTO, label: auto ? `auto: ${auto.name}` : 'auto' },
-              ...b.specs.map(s => ({ value: s.name, label: `${s.name} · ${s.status} · ${s.done}/${s.total}` })),
-            ]}
-            onSelect={value => update($, band, x => ({ ...x, selected: value === AUTO ? undefined : value }))}
-          />
-        ) : (
-          <Text dimColor>{b.hasContext ? 'no spec yet' : 'no context'}</Text>
+      <Box flexDirection="column" width={width}>
+        <Text dimColor wrap="truncate-end">
+          {'─'.repeat(e.props.bodyColumns)}
+        </Text>
+        <Box flexDirection="row" alignItems="center" gap={2}>
+          {b.specs.length > 0 ? (
+            <Select
+              key="spec"
+              value={b.selected ?? AUTO}
+              options={[
+                { value: AUTO, label: auto ? `${auto.name} (auto)` : 'auto' },
+                ...b.specs.map(s => ({ value: s.name, label: s.name })),
+              ]}
+              onSelect={value => update($, band, x => ({ ...x, selected: value === AUTO ? undefined : value }))}
+            />
+          ) : (
+            <Text dimColor>{b.hasContext ? 'no spec yet' : 'no context'}</Text>
+          )}
+          {spec && (
+            <Box flexShrink={0}>
+              <Text color={STATUS_COLOR[spec.status]}>{spec.status}</Text>
+            </Box>
+          )}
+          {spec && spec.total > 0 && (
+            // A bar of Boxes, not Progress: the terminal's Progress puts its figure above the bar.
+            <Box flexDirection="row" alignItems="center" gap={1} flexShrink={0}>
+              <Box
+                width={20}
+                height={e.surface === 'terminal' ? 1 : 0.3}
+                backgroundColor={e.surface === 'terminal' ? 'userMessageBackground' : 'promptBorder'}
+              >
+                <Box width={`${Math.round((100 * spec.done) / spec.total)}%`} backgroundColor="suggestion" />
+              </Box>
+              <Text>
+                {spec.done}/{spec.total} tasks
+              </Text>
+            </Box>
+          )}
+          <Box flexGrow={1} />
+          {!b.hasContext && button('init-context', 'Init context')}
+          {button('spec-create', 'New spec')}
+          {spec && button('spec-plan', 'Plan')}
+          {spec && button('spec-implement', 'Implement')}
+          {spec && button('spec-code-review', 'Review')}
+          {spec && button('spec-visualize', 'Visualize')}
+        </Box>
+        {(spec?.next || blockedBy.length > 0) && (
+          <Box flexDirection="row" gap={2}>
+            {blockedBy.length > 0 && <Text color="warning">⚠ blocked by {blockedBy.join(', ')}</Text>}
+            {spec?.next && (
+              <Text dimColor wrap="truncate-end">
+                next: {spec.next}
+              </Text>
+            )}
+          </Box>
         )}
-        {spec && <Text color={STATUS_COLOR[spec.status]}>{spec.status}</Text>}
-        {spec && spec.total > 0 && (
-          <Progress label="plan" value={spec.done} max={spec.total} valueText={`${spec.done}/${spec.total}`} />
-        )}
-        {spec?.next && (
-          <Text dimColor wrap="truncate-end">
-            next: {spec.next}
-          </Text>
-        )}
-        {blockedBy.length > 0 && <Text color="warning">⚠ blocked by {blockedBy.join(', ')}</Text>}
-        <Box flexGrow={1} />
-        {!b.hasContext && button('init-context', 'Init context')}
-        {button('spec-create', 'New spec')}
-        {spec && button('spec-plan', 'Plan')}
-        {spec && button('spec-implement', 'Implement')}
-        {spec && button('spec-code-review', 'Review')}
-        {spec && button('spec-visualize', 'Visualize')}
       </Box>
     )
     return below ? <Box flexDirection="column">{mine}{below}</Box> : mine

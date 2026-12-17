@@ -3,7 +3,8 @@
 A Claude Code mod for [BareSpec](../README.md). It adds a row above the prompt that shows where your spec stands and runs the next step of the workflow in one click.
 
 ```
-user-auth ▾   in-progress   ████░░░░░░ 4/13   next: 1.3 Checkpoint: run unit tests   New spec  Plan  [Implement]  Review  Visualize
+user-auth ▾   in-progress   ████░░░░░░ 4/13 tasks     New spec  Plan  [Implement]  Review  Visualize
+next: 1.3 Checkpoint: run unit tests
 ```
 
 It is Claude Code only. BareSpec itself is an [Agent Plugins](https://agent-plugins.org/) plugin that works in any compatible agent. The band lives in this folder as a separate plugin, so the BareSpec plugin at the repository root stays client-neutral.
@@ -35,7 +36,7 @@ Each button runs a BareSpec skill for the selected spec, as if you typed it. The
 | Button | Runs | Highlighted when |
 |---|---|---|
 | Init context | `/barespec:init-context` | `barespec/context.md` is missing (only shown then) |
-| New spec | `/barespec:spec-create` | there are no specs, or every spec is `done` |
+| New spec | writes `/barespec:spec-create ` in the prompt: add the feature description and press Enter | there are no specs, or every spec is `done` |
 | Plan | `/barespec:spec-plan <spec>` | the spec is `draft` |
 | Implement | `/barespec:spec-implement <spec>` | the spec is `ready` or `in-progress` |
 | Review | `/barespec:spec-code-review <spec>` | the spec is `done` |
@@ -51,12 +52,12 @@ If Claude Code refuses to run a command, a notification shows the command to typ
 /barespec-band on       # show
 ```
 
-The choice is kept across sessions and applies to every project.
+The choice is kept across sessions and applies to every project. While hidden, the band reads no files; showing it again reads `barespec/` straight away.
 
 ## When it appears
 
 - Only in projects that have a `barespec/` folder. In a new project, start with `/barespec:init-context`; the band appears once the folder exists.
-- It refreshes when the session starts, after Claude writes or edits a file under `barespec/`, and at the end of every turn.
+- It refreshes when the session starts, after Claude writes or edits a file under `barespec/`, and at the end of every turn. A change made outside the session (in your editor, with git, from another session) shows after the next turn.
 
 ## Limits
 

@@ -62,13 +62,13 @@ test('suggest follows the barespec router', () => {
 })
 
 // The engine beneath the mod: a project at /p with one spec, or no barespec folder.
-function engine(on: On, { hasRoot = true, hidden = false } = {}) {
+function engine(on: On, { hasRoot = true, hidden = false, reads = { list: 0 } } = {}) {
   const files: Record<string, string> = { '/p/barespec/specs/user-auth/spec.yaml': SPEC, '/p/barespec/specs/user-auth/plan.md': PLAN }
   let stored: unknown = hidden
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.root', () => ({ value: '/p' }))
   on('fs.exists', (_, e) => ({ value: hasRoot && (e.path === '/p/barespec' || e.path === '/p/barespec/context.md') }))
-  on('fs.list', () => ({ value: [{ name: 'user-auth', kind: 'dir', size: 0, mtimeMs: 0, isLink: false }] }))
+  on('fs.list', () => (reads.list++, { value: [{ name: 'user-auth', kind: 'dir', size: 0, mtimeMs: 0, isLink: false }] }))
   on('fs.read', (_, e) => (e.path in files ? { value: files[e.path] ?? '' } : { deny: 'ENOENT' }))
   on('store.get', () => ({ value: stored }))
   on('store.set', (_, e) => { stored = e.value; return { value: undefined } })
@@ -93,6 +93,30 @@ test('the band shows the active spec and highlights Implement', async ($, on) =>
   expect(await ui.find({ type: 'Button', key: 'init-context' })).toBeUndefined()
   await ui.select({ key: 'spec', value: 'user-auth' })
   expect((await ui.find({ type: 'Select', key: 'spec' }))?.props?.value).toBe('user-auth')
+  await ui.unmount()
+})
+
+test('New spec prefills the prompt instead of running spec-create bare', async ($, on) => {
+  engine(on)
+  let filled = ''
+  on('prompt.fill', (_, e) => { filled = e.text; return { isFilled: true } })
+  on('command.run', () => { throw new Error('spec-create must not run without a description') })
+  await $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  await ui.press({ key: 'spec-create' })
+  expect(filled).toBe('/barespec:spec-create ')
+  await ui.unmount()
+})
+
+test('a hidden band reads nothing until it is shown again', async ($, on) => {
+  const reads = { list: 0 }
+  engine(on, { hidden: true, reads })
+  await $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
+  expect(reads.list).toBe(0)
+  await $.command.run({ ...RUN, args: 'on' })
+  expect(reads.list).toBe(1)
+  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  expect((await ui.find({ type: 'Button', key: 'spec-implement' }))?.props?.variant).toBe('primary')
   await ui.unmount()
 })
 
