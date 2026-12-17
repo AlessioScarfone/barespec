@@ -19,6 +19,7 @@
 
 - [How It Works](#how-it-works)
 - [Installation](#installation)
+- [Claude Code band (optional)](#claude-code-band-optional)
 - [Quick Start](#quick-start)
 - [Skills](#skills)
   - [`/init-context` — Project Context](#init-context--project-context)
@@ -85,6 +86,16 @@ copilot plugin install barespec@alessioscarfone
 ```bash
 npx skills add AlessioScarfone/barespec
 ```
+
+## Claude Code band (optional)
+
+`barespec-band` is a Claude Code mod that adds a row above the prompt: the active spec, its status, plan progress and the next task, with buttons that run the skills for that spec.
+
+```
+/plugin install barespec-band@alessioscarfone
+```
+
+It is Claude Code only and lives in [`claude-code-mod/`](claude-code-mod/), separate from the Agent Plugins plugin at the repository root. See the [barespec-band README](claude-code-mod/README.md) for what it shows, its buttons, `/barespec-band` and development.
 
 ## Quick Start
 

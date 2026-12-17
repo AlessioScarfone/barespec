@@ -1,14 +1,22 @@
 #!/bin/sh
-# Blocks the commit when plugin.json and marketplace.json disagree on the version (staged content).
+# Blocks the commit when a plugin manifest and its marketplace.json entry disagree on the version (staged content).
 
 read_version() {
   git show ":$1" | python3 -c "import json,sys; d=json.load(sys.stdin); print($2)"
 }
 
-plugin=$(read_version plugin.json "d['version']") || exit 1
-market=$(read_version .claude-plugin/marketplace.json "d['plugins'][0]['version']") || exit 1
+entry() {
+  read_version .claude-plugin/marketplace.json "next(p['version'] for p in d['plugins'] if p['name'] == '$1')"
+}
 
-if [ "$plugin" != "$market" ]; then
-  echo "Version mismatch: plugin.json=$plugin, .claude-plugin/marketplace.json=$market" >&2
-  exit 1
-fi
+check() {
+  plugin=$(read_version "$2" "d['version']") || exit 1
+  market=$(entry "$1") || exit 1
+  if [ "$plugin" != "$market" ]; then
+    echo "Version mismatch for $1: $2=$plugin, .claude-plugin/marketplace.json=$market" >&2
+    exit 1
+  fi
+}
+
+check barespec plugin.json
+check barespec-band claude-code-mod/.claude-plugin/plugin.json

@@ -20,7 +20,31 @@
       "homepage": "https://alessioscarfone.github.io/barespec/",
       "repository": "https://github.com/AlessioScarfone/barespec",
       "license": "MIT",
-      "keywords": ["spec-driven", "development", "AI", "coding", "agents"]
+      "keywords": [
+        "spec-driven",
+        "development",
+        "AI",
+        "coding",
+        "agents"
+      ]
+    },
+    {
+      "name": "barespec-band",
+      "source": "./claude-code-mod",
+      "version": "0.1.0",
+      "description": "Claude Code band for barespec: active spec, status, plan progress and one-click skills.",
+      "author": {
+        "name": "Alessio Scarfone",
+        "url": "https://github.com/AlessioScarfone"
+      },
+      "homepage": "https://alessioscarfone.github.io/barespec/",
+      "repository": "https://github.com/AlessioScarfone/barespec",
+      "license": "MIT",
+      "keywords": [
+        "spec-driven",
+        "claude-code",
+        "mod"
+      ]
     }
   ]
 }
