@@ -138,7 +138,7 @@ export const register: Register = on => {
                 <Box width={`${Math.round((100 * spec.done) / spec.total)}%`} backgroundColor="suggestion" />
               </Box>
               <Text>
-                {spec.done}/{spec.total} tasks
+                {spec.done}/{spec.total}
               </Text>
             </Box>
           )}

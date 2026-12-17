@@ -3,7 +3,8 @@
 A Claude Code mod for [BareSpec](../README.md). It adds a row above the prompt that shows where your spec stands and runs the next step of the workflow in one click.
 
 ```
-user-auth ▾   in-progress   ████░░░░░░ 4/13 tasks     New spec  Plan  [Implement]  Review  Visualize
+──────────────────────────────────────────────────────────────────────────────────────────────────────
+user-auth ▾  in-progress  ██████░░░░░░░░░░░░░░ 4/13   New spec  Plan  [ Implement ]  Review  Visualize
 next: 1.3 Checkpoint: run unit tests
 ```
 

@@ -602,11 +602,20 @@ kbd {
 .hookflow li:nth-child(2) .hookflow__t { color: var(--color-accent); }
 .hookflow__t { color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
 .hookflow__d { color: var(--color-muted); font-size: var(--text-sm); text-align: end; }
+.band__title { margin-top: var(--space-md); font-size: var(--text-lg); }
+.callout {
+  padding: var(--space-sm) var(--space-md);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-tint);
+  color: var(--color-ink);
+}
 .plain { align-content: start; display: grid; padding: 0; list-style: none; }
 .plain li { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .plain li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 @media (min-width: 72rem) {
   .hooks { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
+  .hooks--stack { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* footer (Ft4: dense colophon) */

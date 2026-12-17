@@ -52,7 +52,7 @@
 
 ## Installation
 
-BareSpec is published as a plugin through the `alessioscarfone` marketplace (this repository). Pick the tool you use:
+Install BareSpec as a plugin in the AI agent you use:
 
 **VS Code (GitHub Copilot)**
 

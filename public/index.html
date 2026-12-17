@@ -62,7 +62,7 @@
           <li><a class="rail__link" href="#install">Install</a></li>
           <li><a class="rail__link" href="#usage">Usage</a></li>
           <li><a class="rail__link" href="#lifecycle">Status lifecycle</a></li>
-          <li><a class="rail__link" href="#hooks">Hooks</a></li>
+          <li><a class="rail__link" href="#hooks">Workflow hooks</a></li>
           <li><a class="rail__link" href="#band">Claude Code band</a></li>
           <li><a class="rail__link" href="#files">Files in your repo</a></li>
           <li><a class="rail__link" href="#commands">Command reference</a></li>
@@ -132,7 +132,7 @@
       <!-- Install -->
       <section class="section wrap" id="install" aria-labelledby="install-title">
         <h2 class="sticky-head" id="install-title">Install</h2>
-        <p class="lede">BareSpec is published as a plugin through the <code>alessioscarfone</code> marketplace, which is this repository. Pick the tool you use.</p>
+        <p class="lede">Install BareSpec as a plugin in the AI agent you use.</p>
 
         <div class="tabs" data-tabs>
           <div class="tablist" role="tablist" aria-label="Installation method">
@@ -267,16 +267,16 @@ copilot plugin install barespec@alessioscarfone</code></pre>
       <!-- Hooks -->
       <section class="section wrap" id="hooks" aria-labelledby="hooks-title">
         <h2 class="sticky-head" id="hooks-title">Add your own steps.</h2>
-        <p class="lede">Hooks are plain-text instructions the agent follows before or after a skill. There are no scripts to maintain.</p>
+        <p class="lede">Workflow hooks are plain-text instructions the agent follows before or after a BareSpec skill. There are no scripts to maintain.</p>
         <div class="hooks">
           <div class="hooks__text">
-            <p>Hooks live in <code>barespec/barespec.config.yml</code>, which <a class="link" href="#stage-config"><code>/init-config</code></a> creates. Each of the six steps takes a <code>pre</code> and a <code>post</code> list: <code>context</code>, <code>spec</code>, <code>plan</code>, <code>implement</code>, <code>review</code> and <code>visualize</code>.</p>
+            <p>Workflow hooks live in <code>barespec/barespec.config.yml</code>, which <a class="link" href="#stage-config"><code>/init-config</code></a> creates. Each of the six steps takes a <code>pre</code> and a <code>post</code> list: <code>context</code>, <code>spec</code>, <code>plan</code>, <code>implement</code>, <code>review</code> and <code>visualize</code>.</p>
             <ol class="hookflow" aria-label="Hook order">
               <li><span class="hookflow__t">pre hooks</span><span class="hookflow__d">e.g. check git status</span></li>
               <li><span class="hookflow__t">the skill</span><span class="hookflow__d">any BareSpec step</span></li>
               <li><span class="hookflow__t">post hooks</span><span class="hookflow__d">e.g. run lint and tests</span></li>
             </ol>
-            <p class="muted">The config file is optional. Without it, every skill runs without hooks.</p>
+            <p class="muted">The config file is optional. Without it, every skill runs without workflow hooks. They belong to BareSpec, not to the agent: they are not native agent hooks such as <code>PreToolUse</code>.</p>
           </div>
           <figure class="code">
             <figcaption class="code__bar"><span class="code__name">barespec/barespec.config.yml</span></figcaption>
@@ -300,34 +300,31 @@ copilot plugin install barespec@alessioscarfone</code></pre>
       <section class="section wrap" id="band" aria-labelledby="band-title">
         <h2 class="sticky-head" id="band-title">Claude Code band (optional).</h2>
         <p class="lede">A row above the Claude Code prompt that shows where a spec stands and runs the next step in one click.</p>
-        <div class="hooks">
+        <div class="hooks hooks--stack">
           <div class="hooks__text">
-            <p><code>barespec-band</code> is a Claude Code mod. It reads <code>barespec/specs/</code> and shows the active spec, its status, plan progress and the next open task. Pick another spec from its selector; its buttons run the BareSpec skills for that spec, and the next step of the workflow is highlighted.</p>
-            <ol class="hookflow" aria-label="What the band does">
-              <li><span class="hookflow__t">active spec</span><span class="hookflow__d">in-progress first, or pick one</span></li>
-              <li><span class="hookflow__t">next step</span><span class="hookflow__d">highlighted, one click to run</span></li>
-              <li><span class="hookflow__t">/barespec-band</span><span class="hookflow__d">show or hide it, kept across sessions</span></li>
-            </ol>
+            <p><code>barespec-band</code> is a Claude Code mod. It reads <code>barespec/specs/</code> and shows the active spec: the one in progress, or the one you pick from its selector. Next to it are the spec's status, plan progress and next open task. Its buttons run the BareSpec skills for that spec, and the next step of the workflow is highlighted, so it is one click away.</p>
+            <figure class="code">
+              <figcaption class="code__bar"><span class="code__name">The band, above the prompt</span></figcaption>
+<pre class="code__pre" aria-label="Example band: spec user-auth, in-progress, 4 of 13 tasks done, buttons New spec, Plan, Implement (highlighted), Review and Visualize, next task 1.3"><code><span class="c">──────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="k">user-auth ▾</span>  in-progress  ██████░░░░░░░░░░░░░░ 4/13   New spec  Plan  <span class="k">[ Implement ]</span>  Review  Visualize
+<span class="c">next: 1.3 Checkpoint: run unit tests</span></code></pre>
+            </figure>
+            <h3 class="band__title">Install</h3>
             <figure class="code">
               <figcaption class="code__bar"><span class="code__name">Claude Code</span><button class="copy" type="button" data-copy>Copy</button></figcaption>
 <pre class="code__pre"><code>/plugin marketplace add AlessioScarfone/barespec
 /plugin install barespec-band@alessioscarfone</code></pre>
             </figure>
+            <h3 class="band__title">Show or hide</h3>
+            <p>The choice is kept across sessions and applies to every project.</p>
             <figure class="code">
               <figcaption class="code__bar"><span class="code__name">show or hide the band</span></figcaption>
 <pre class="code__pre"><code><span class="k">/barespec-band</span>          <span class="c"># toggle</span>
 <span class="k">/barespec-band</span> off      <span class="c"># hide</span>
 <span class="k">/barespec-band</span> on       <span class="c"># show</span></code></pre>
             </figure>
-            <p class="muted">Claude Code only. It appears in projects that have a <code>barespec/</code> folder, and lives in <code>claude-code-mod/</code>, apart from the Agent Plugins plugin.</p>
+            <p class="callout"><strong>Claude Code only.</strong> The band appears in projects that have a <code>barespec/</code> folder.</p>
           </div>
-          <figure class="code">
-            <figcaption class="code__bar"><span class="code__name">The band, simplified</span></figcaption>
-<pre class="code__pre" aria-label="Example band: spec user-auth, in-progress, 4 of 13 tasks done, next task 1.3, with buttons New spec, Plan, Implement, Review and Visualize"><code><span class="k">user-auth ▾</span>  in-progress  ████░░░░░░ 4/13
-next: 1.3 Checkpoint: run unit tests
-
-New spec  Plan  <span class="k">[ Implement ]</span>  Review  Visualize</code></pre>
-          </figure>
         </div>
       </section>
 
@@ -487,7 +484,7 @@ barespec/specs/user-auth/visual.html</code></pre>
             <h3 class="stage__title"><span class="stage__n">7.0</span> Customize the workflow</h3>
             <p class="stage__cmd"><code>/init-config</code></p>
             <p>Optional. Creates or updates <code>barespec/barespec.config.yml</code>, the file where you write custom instructions to run before or after each BareSpec step. If the file exists it shows your current hooks and asks whether to update them or reset to the default template.</p>
-            <p>It then asks about every hook slot in one go and writes only the events that have an instruction. What hooks are and which steps accept them is covered in <a class="link" href="#hooks">Hooks</a>.</p>
+            <p>It then asks about every hook slot in one go and writes only the events that have an instruction. What hooks are and which steps accept them is covered in <a class="link" href="#hooks">Workflow hooks</a>.</p>
           </div>
           <figure class="code">
             <figcaption class="code__bar"><span class="code__name">barespec/barespec.config.yml</span></figcaption>
