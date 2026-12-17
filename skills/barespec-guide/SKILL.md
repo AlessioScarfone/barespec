@@ -1,8 +1,8 @@
 ---
 name: barespec-guide
 description: >-
-  Autonomous knowledge base for the mini-SDD framework. Always read this skill
-  when working on a mini-SDD project or when any message mentions mini-SDD,
+  Autonomous knowledge base for the BareSpec framework. Always read this skill
+  when working on a BareSpec project or when any message mentions barespec, BareSpec,
   init-context, spec-create, spec-plan, spec-implement,
   spec-code-review, spec-visualize, init-config, context.md, spec.yaml, plan.md, visual.html, hooks config, or
   spec-driven development. Do not use for
@@ -11,13 +11,13 @@ description: >-
 user-invocable: false
 ---
 
-This file is the complete reference for the mini-SDD framework. Read it in full whenever a mini-SDD topic arises. Do not create or modify any project files based on this skill alone.
+This file is the complete reference for the BareSpec framework. Read it in full whenever a BareSpec topic arises. Do not create or modify any project files based on this skill alone.
 
 ---
 
-## What mini-SDD is
+## What BareSpec is
 
-**mini-SDD** is a lightweight spec-driven development framework for AI coding agents. It enforces one rule: **specs before code**.
+**BareSpec** is a lightweight spec-driven development framework for AI coding agents. It enforces one rule: **specs before code**.
 
 ```
 context → spec → plan → implement → repeat
@@ -241,7 +241,7 @@ hooks:
 
 ## Assessing project state
 
-When determining the current state of a mini-SDD project or deciding what to do next:
+When determining the current state of a BareSpec project or deciding what to do next:
 
 1. Check whether `./barespec/context.md` exists. If missing, the first action is always `/init-context`.
 2. Scan `./barespec/specs/` for spec folders. For each, read the `spec.yaml` `feature` block to get `status` and `requires`. Classify:

@@ -1,7 +1,7 @@
 # barespec configuration file
 # Place this file at: barespec/barespec.config.yml
 #
-# MINI-SDD-HOOKS
+# BARESPEC-HOOKS
 # -----
 # Each step (context, spec, plan, implement, review, visualize) supports optional pre and post hooks.
 # A hook is a plain-text instruction that the AI model will follow as an explicit

@@ -1,6 +1,6 @@
 # Hook Execution
 
-Hooks let users inject custom steps before and after any mini-SDD skill workflow via `./barespec/barespec.config.yml`.
+Hooks let users inject custom steps before and after any BareSpec skill workflow via `./barespec/barespec.config.yml`.
 
 ## Pre-hooks
 

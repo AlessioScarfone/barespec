@@ -97,6 +97,8 @@ Run the skills as slash commands in any compatible AI coding agent:
 /spec-implement <spec>  # 4. Execute the plan
 ```
 
+> In Claude Code the commands are prefixed with `barespec:` (e.g. `/barespec:init-context`).
+
 ## Skills
 
 ### `/init-context` — Project Context

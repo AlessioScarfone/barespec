@@ -1,7 +1,7 @@
 # Round-based context interview
 
 Resolve every open point **before** writing `context.md`. The file is the source of truth every
-other mini-SDD skill reads — it must not ship with unanswered questions or `unknown` markers.
+other BareSpec skill reads — it must not ship with unanswered questions or `unknown` markers.
 
 ---
 

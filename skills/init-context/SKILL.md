@@ -1,12 +1,12 @@
 ---
 name: init-context
-description: 'Create or update the project context document that captures product vision, architecture, and tech stack in a single file. Use when bootstrapping a new project with mini-SDD, onboarding AI agents to an existing codebase, or updating project context after completing a feature. Do not use for writing feature specs or implementing code.'
+description: 'Create or update the project context document that captures product vision, architecture, and tech stack in a single file. Use when bootstrapping a new project with BareSpec, onboarding AI agents to an existing codebase, or updating project context after completing a feature. Do not use for writing feature specs or implementing code.'
 disable-model-invocation: true
 ---
 
 Create or update the project context document at `./barespec/context.md`.
 
-This file is the single source of truth read by every other mini-SDD skill. It merges product vision, architecture overview, and tech stack into one concise document.
+This file is the single source of truth read by every other BareSpec skill. It merges product vision, architecture overview, and tech stack into one concise document.
 
 ---
 
