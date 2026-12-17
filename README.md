@@ -89,16 +89,13 @@ npx skills add AlessioScarfone/barespec
 
 ## Claude Code band (optional)
 
-`barespec-band` is a Claude Code mod that adds a row above the prompt: the active spec, its status, plan progress (`done/total`) and the next task. Pick another spec from its selector. Its buttons run the skills for that spec (**Init context**, **New spec**, **Plan**, **Implement**, **Review**, **Visualize**); the next step of the workflow is highlighted.
+`barespec-band` is a Claude Code mod that adds a row above the prompt: the active spec, its status, plan progress and the next task, with buttons that run the skills for that spec.
 
 ```
-/plugin marketplace add AlessioScarfone/barespec
 /plugin install barespec-band@alessioscarfone
 ```
 
-- `/barespec-band` shows or hides it; `/barespec-band on|off` sets it. The choice is kept across sessions.
-- It appears only in projects that have a `barespec/` folder.
-- It is Claude Code only and lives in [`claude-code-mod/`](claude-code-mod/), separate from the Agent Plugins plugin at the repository root.
+It is Claude Code only and lives in [`claude-code-mod/`](claude-code-mod/), separate from the Agent Plugins plugin at the repository root. See the [barespec-band README](claude-code-mod/README.md) for what it shows, its buttons, `/barespec-band` and development.
 
 ## Quick Start
 
